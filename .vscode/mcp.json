@@ -1,0 +1,26 @@
+{
+    "servers": {
+        "SelfHostedMCPAzFunctions-local-server": {
+            "type": "http",
+            "url": "http://localhost:7071/mcp"
+        },
+        "SelfHostedMCPAzFunctionsDemo-remote-server": {
+            "type": "http",
+            "url": "https://selfhostedmcpazfunctionsdemo-cvb0avg0bbhdczd6.centralindia-01.azurewebsites.net/mcp",
+            "headers": {
+                "x-functions-key": "${input:SelfHostedMCPAzFunctionsDemoMcpHostKey}"
+            }
+        }
+    },
+    "inputs": [
+        {
+            "type": "command",
+            "id": "SelfHostedMCPAzFunctionsDemoMcpHostKey",
+            "command": "azureFunctions.getMcpHostKey",
+            "args": {
+                "resourceId": "/subscriptions/dc9dbae5-7670-4dd7-8a99-171f68b3b94c/resourceGroups/mcpdemo/providers/Microsoft.Web/sites/SelfHostedMCPAzFunctionsDemo",
+                "projectType": "SelfHostedMcpServer"
+            }
+        }
+    ]
+}
